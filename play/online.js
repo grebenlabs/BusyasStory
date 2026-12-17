@@ -55,10 +55,23 @@ addEventListener('DOMContentLoaded',()=>{
  }
  v.onended=finish;
  function fallback(){if(ended||cover.dataset.alt)return;cover.dataset.alt='1';v.hidden=true;btn.hidden=true;const b=document.createElement('strong');b.textContent='GREBEN GAMES';b.style.cssText='color:#ffcb33;font:bold 9vmin sans-serif';cover.append(b);setTimeout(finish,6230)}
- v.onerror=fallback;
- function play(){v.play().catch(()=>{if(ended)return;v.muted=true;v.play().catch(()=>{if(v.error)fallback();else btn.hidden=false})})}
- btn.onclick=()=>{btn.hidden=true;v.muted=false;play()};play();
- document.addEventListener('visibilitychange',()=>{if(!ended){if(document.hidden)v.pause();else play()}});
- setTimeout(()=>{if(!ended&&!document.hidden&&v.readyState<2)fallback()},12000);
+ let started=false;
+ btn.hidden=false;
+ btn.style.cssText='position:absolute;inset:auto;display:grid;justify-items:center;gap:14px;background:none;border:0;color:#ffdea2;font:bold clamp(24px,6vmin,38px) Georgia;cursor:pointer';
+ const logo=new Image();logo.src='../icon.png';logo.alt='';logo.style.cssText='width:min(26vmin,128px);border-radius:24%';
+ const title=document.createElement('span');title.textContent=t('История Буси','Busya’s Story');
+ const label=document.createElement('span');label.textContent=t('▶  Начать','▶  Start');label.style.cssText='font:bold 22px system-ui;background:#a33221;border:2px solid #ffc678;border-radius:12px;padding:12px 40px;color:#fff4db';
+ btn.replaceChildren(logo,title,label);
+ function hide(){btn.hidden=true;btn.style.display='none'}
+ function play(){
+  hide();started=true;v.muted=false;v.defaultMuted=false;
+  if(v.error)return fallback();
+  v.play().catch(()=>{if(ended||document.hidden||cover.dataset.alt)return;if(v.error)return fallback();started=false;btn.hidden=false;btn.style.display='grid';label.textContent=t('▶ Повторить','▶ Retry')})
+ }
+ v.onerror=()=>{if(started)fallback()};
+ btn.onclick=()=>{play();enableAudio()};
+ document.addEventListener('visibilitychange',()=>{if(started&&!ended&&!cover.dataset.alt){if(document.hidden)v.pause();else play()}});
+ v.addEventListener('waiting',()=>setTimeout(()=>{if(started&&!ended&&!document.hidden&&v.readyState<2)fallback()},12000));
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{})
 })
+
