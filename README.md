@@ -1,6 +1,6 @@
 # История Буси · Busya’s Story
 
-[Играть в браузере](https://grebenlabs.github.io/BusyasStory/play/) · [Страница игры и установка](https://grebenlabs.github.io/BusyasStory/) · [Скачать APK 0.8.3](https://grebenlabs.github.io/BusyasStory/BusyasStory-0.8.3.apk)
+[Играть в браузере](https://grebenlabs.github.io/BusyasStory/play/) · [Страница игры и установка](https://grebenlabs.github.io/BusyasStory/) · [Скачать APK 0.8.4](https://grebenlabs.github.io/BusyasStory/BusyasStory-0.8.4.apk)
 
 [Обратная связь](https://grebenlabs.github.io/BusyasStory/feedback.html) · [Сообщить об ошибке](https://grebenlabs.github.io/BusyasStory/feedback.html#bug)
 
