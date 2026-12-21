@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><head><link rel="apple-touch-icon" href="../icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="../game.webmanifest"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>История Буси</title><style>
+*{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#121614;color:#fff1d2;font-family:Georgia,serif;user-select:none;overflow:hidden}#frame{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:center;overflow:hidden;background:#203033}canvas,#menu{position:absolute;inset:0;width:100%;height:100%}#menu{background:url(menu.webp) center/100% 100%}button{font: bold 20px Georgia,serif;color:#fff0ce;cursor:pointer}button:focus-visible{outline:3px solid #ffd875}#menu button{position:absolute;background:transparent;border:0}#menu button:active{background:#ffffff18;border-radius:12px}.tag{background:#19252beF;padding:4px 12px;border-radius:4px;display:inline-block}#hud{position:absolute;inset:0;pointer-events:none}#hud button{pointer-events:auto}.round{position:absolute;width:61px;height:61px;border-radius:50%;border:2px solid #fff0cdb0;background:#17202eba;box-shadow:0 3px 0 #13121796;font: bold 28px sans-serif}.held,.round:active{background:#a95024}.prompt{position:absolute;top:15px;left:18px;max-width:830px;background:#152023e8;border-left:4px solid #df9c42;padding:8px 15px;border-radius:4px;font:17px sans-serif}.prompt b{display:block;font: bold 18px Georgia;color:#ffd582;margin-bottom:3px}#modal{position:absolute;inset:0;background:#0a141bcf;display:flex;align-items:center;justify-content:center}.panel{width:520px;text-align:center;padding:22px 30px;background:linear-gradient(125deg,#25434a,#19292f);border:3px double #dfa550;box-shadow:0 8px 0 #091318;border-radius:10px}h1{font-size:30px;margin:0 0 14px;color:#ffd48e}p{font:19px/1.45 sans-serif;margin:10px 0 18px}.panel button{display:block;width:100%;padding:9px;margin:8px 0 0;border:1px solid #9e907a;border-radius:5px;background:#304355}.panel button:first-of-type{background:#923e2f}.panel button:active{filter:brightness(1.25)}[hidden]{display:none!important}#english{position:absolute;top:12%;left:2%;color:#ffe6ad;font:bold 43px/1.08 Georgia;background:#17292b;border-radius:8px;padding:8px 16px}#rotate{display:none}@media(orientation:portrait){#rotate{display:block;position:absolute;bottom:8%;width:100%;text-align:center}}
+
+#menu{background-color:#1a302e}
+#gameTitle{position:absolute;top:15%;left:4.5%;font:900 43px/.98 Georgia,serif;letter-spacing:-1.6px;color:#ffedc6;text-shadow:0 3px #402518;margin:0;white-space:nowrap}
+#gameTitle strong{display:block;color:#ffbc4a;margin-top:5px}
+#buttons{position:absolute;left:5%;top:40%;width:31%;display:grid;gap:13px;justify-items:center}
+#menu button{position:static;display:flex;align-items:center;justify-content:center;color:#ffebc2;background:linear-gradient(#344456,#1a293e);border:2px solid #aea38b;border-radius:7px;box-shadow:inset 0 2px #ffffff37,0 4px 0 #171b28,0 5px 7px #0006;text-shadow:0 2px #241819;white-space:nowrap;padding:0 9px}
+#buttons button{width:94%;height:54px;font-size:25px}
+#buttons button:first-child{width:100%;height:69px;font-size:32px;background:linear-gradient(#b74426,#9e221b);border-color:#ffbe62}
+#menu button:active{filter:brightness(1.22);transform:translateY(2px)}
+#tools{position:absolute;right:2.2%;top:3%;display:flex;align-items:center;gap:4px}
+#tools button{min-width:45px;height:37px;font:bold 18px sans-serif}
+#tools button[aria-pressed=true]{background:#982b24;border-color:#efb470}
+#tools button:last-child{margin-left:10px;font-size:23px}
+#brand{position:absolute;left:3%;bottom:4%;font:bold 15px sans-serif;color:#ffe6af;letter-spacing:1px;text-shadow:0 1px 3px black}
+#mascot{position:absolute;bottom:14%;left:62%;width:31%;height:71%;transform-origin:center bottom;animation:breathe 2.7s ease-in-out infinite}
+#mascot i{position:absolute;inset:0;background:url(mascot.png) left bottom/300% 100% no-repeat}
+#menu.loading{visibility:hidden}
+#menu.loaded #mascot i{animation:look 6.8s steps(1,end) infinite}
+@keyframes breathe{0%,100%{transform:scale(1,.992)}50%{transform:scale(1.008,1.009)}}
+@keyframes look{0%,32%,90%{background-position:0% 100%}30%,88%{background-position:50% 100%}65%{background-position:100% 100%}}
+.panel{max-height:510px;overflow:auto}.panel button{padding:7px;margin-top:6px}.panel.chapter-grid{width:860px;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.chapter-grid h1{grid-column:span 2;margin-bottom:4px}.chapter-grid button{font-size:17px;margin:0;height:40px;padding:2px}.chapter-grid button:last-child{background:#374740}#piano{position:absolute;left:245px;top:125px;width:470px;padding:12px;background:#23343af5;border:2px solid #e8ba72;border-radius:12px;text-align:center;z-index:2}#piano-info{font-size:21px;margin-bottom:8px}#piano button{width:128px;height:80px;margin:0 4px;border:3px solid #fff2cc;border-radius:9px;color:#182829;background:#e88e69;font-size:32px}#piano button:nth-of-type(2){background:#89c7bc}#piano button:nth-of-type(3){background:#efd082}#piano button.lit{background:#fff8bc;box-shadow:0 0 15px #fff3af}#piano button:active{transform:translateY(4px)}#piano button.miss{border-color:#f34b4b}.panel.chapter-grid button{height:36px} 
+.panel.chapter-grid{display:block;width:720px;padding:17px 26px;max-height:520px}
+.chapter-grid nav{display:flex;gap:10px;margin:12px 0}
+.panel.chapter-grid button{height:51px;font-size:21px;margin:0;background:#293f51;border:1px solid #839194}
+.panel.chapter-grid nav button[aria-pressed=true]{background:#923a29;border:2px solid #ffce80}
+.panel.chapter-grid .chapter-row{text-align:left;padding:0 18px;margin:7px 0}
+.panel.chapter-grid .current{border:2px solid #ecb458;color:#ffdb8d}
+.current:after{content:attr(data-label);float:right;font:16px sans-serif;padding-top:4px}
+.panel.chapter-grid .return-menu{width:180px;margin:10px auto 0;background:#16333a}
+#hud{left:var(--pad);right:var(--pad)}
+#piano{left:calc(245px + var(--pad))}
+#mascot{width:298px;left:calc(77.5% - 149px)}
+#buttons{max-width:330px;left:max(5%,42px)}
+#hud .round[data-action=left],#hud .round[data-action=right],#hud .help{transform:translateX(calc(-1 * var(--reach)))}
+#hud .round[data-action=jump],#hud .round[data-action=bite],#hud .nose{transform:translateX(var(--reach))}
+#hud .round.held{filter:brightness(1.35)}
+#hud .prompt{max-width:846px}
+#tools{right:3.5%}
+#intro{position:fixed;inset:0;background:#000;z-index:10000;display:grid;place-items:center}
+#intro video{width:100%;height:100%;max-height:100vh;object-fit:contain;background:#000;pointer-events:none}
+#intro button{position:absolute;background:#111;border:1px solid #ffc878;color:#ffdb91;padding:16px;border-radius:12px}
+#intro [hidden]{display:none}
+#news{color:#ffd084;position:relative!important}#news.badge:after{content:'';position:absolute;right:2px;top:2px;background:#ff5843;border:1px solid white;width:10px;height:10px;border-radius:50%}
+.panel a{display:block;color:#ffda8b;font:bold 20px sans-serif;padding:12px}
+#tools button{min-width:42px}
+#frame{height:540px}
+body{background:black;-webkit-touch-callout:none;-webkit-user-select:none}
+</style></head><body><div id="intro"><video playsinline webkit-playsinline preload="auto" disablepictureinpicture><source src="intro.mp4" type="video/mp4"><source src="intro.webm" type="video/webm"></video><button hidden>▶</button></div><script>window.introActive=true</script><main id="frame"><canvas width="960" height="540"></canvas><section id="menu" class="loading"><div id="mascot" aria-hidden="true"><i></i></div><h1 id="gameTitle"></h1><div id="buttons"></div><div id="tools"></div><span id="brand">✦ &nbsp; GREBEN GAMES</span></section><section id="hud" hidden><div class="prompt"><b id="roomName"></b><span id="hint"></span></div></section><section id="piano" hidden><div id="piano-info"></div><button>1</button><button>2</button><button>3</button></section><section id="modal" hidden><div class="panel"></div></section></main><div id="rotate">↻</div><script src="adventures.js"></script><script src="mischief.js"></script><script src="leo.js"></script><script src="duo.js"></script><script src="chapters.js"></script><script src="music-data.js"></script><script src="playful.js"></script><script src="fitness.js"></script><script src="online.js"></script><script src="game.js"></script></body></html>
+
