@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GREBEN GAMES</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:560px;background:#15212a;color:#deefff;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));font:17px/1.5 system-ui}a{color:#fdefff}header{display:flex;align-items:center;gap:8px}header a{margin-right:auto}h1{font-size:26px;margin:20px 0 8px}label,textarea,select,form button{display:block;width:100%;margin-top:14px}button,textarea,select{border:1px solid #528db8;border-radius:12px;padding:12px;font:inherit;color:white;background:#102840;margin-top:5px}button{cursor:pointer;font-weight:bold}button[aria-pressed=true],form button{background:#17639c;border-color:#96dcff}small{display:block;margin:16px 0;color:#b5cbe1}p{color:#ffdc91}</style>
+<header><a href="./play/"></a><button lang="ru">RU</button><button lang="en">EN</button></header>
+<h1></h1><form novalidate method="post"><label><span></span><select name="topic"><option></option><option></option></select></label>
+<label><span></span><select name="game"><option></option><option></option></select></label>
+<label><span></span><textarea required maxlength="3000" rows="5" name="message"></textarea></label>
+<small></small><input type="text" name="_gotcha" tabindex="-1" hidden>
+<button disabled></button><p role="status"></p></form>
+<script>
+const f=document.forms[0],m=f.elements.message,b=f.querySelector('button'),topic=f.elements.topic,p=document.querySelector('p')
+let lang=navigator.language.startsWith('ru')?'ru':'en',statusKey=''
+try{lang=localStorage.busyaFeedbackLang||lang}catch{}
+const param=new URLSearchParams(location.search).get('lang')
+if(['ru','en'].includes(param))lang=param
+function render(){
+ let en=lang==='en',name=en?'Busya’s Story':'История Буси'
+ document.documentElement.lang=lang
+ let words=en?['← Back to game',name,'Topic','Feedback','Report a bug','Version',name+' · Web',name+' · APK','Message','No name or email required.','Send']:['← К игре',name,'Тема','Обратная связь','Сообщить об ошибке','Версия',name+' · Web',name+' · APK','Сообщение','Имя и почта не нужны.','Отправить']
+ document.querySelectorAll('a,h1,span,option,small,form button').forEach((el,i)=>el.textContent=words[i])
+ document.querySelectorAll('header button').forEach(el=>{el.setAttribute('aria-pressed',el.lang===lang);el.onclick=()=>{lang=el.lang;try{localStorage.busyaFeedbackLang=lang}catch{}render()}})
+ document.title=words[3+topic.selectedIndex]+' · '+name
+ m.placeholder=topic.selectedIndex?(en?'Which device? What did you do, expect and see?':'На каком устройстве играли? Что нажали, чего ожидали и что произошло?'):(en?'What would you like to share?':'Что хотите рассказать об игре?')
+ const states={empty:['Введите сообщение.','Please enter a message.'],offline:['Нет сети. Оставьте страницу открытой и повторите позже.','Offline. Keep this page open and retry later.'],busy:['Отправляем…','Sending…'],ok:['Спасибо! Сообщение принято.','Thanks! Message received.'],error:['Отправка не подтверждена. Текст остался на странице. Попробуйте позже.','Delivery unconfirmed. Your text is still here. Please retry later.']}
+ p.textContent=statusKey?states[statusKey][+en]:''
+}
+function init(){topic.selectedIndex=location.hash==='#bug'?1:0;render()}
+f.elements.game.selectedIndex=new URLSearchParams(location.search).get('platform')==='android'?1:0
+window.onhashchange=init;init();b.disabled=false
+topic.onchange=m.oninput=()=>{if(!b.disabled){statusKey='';render()}}
+f.onsubmit=async e=>{
+ e.preventDefault();if(b.disabled)return
+ if(!m.value.trim()||!navigator.onLine){statusKey=m.value.trim()?'offline':'empty';render();return}
+ const data=new FormData(f);data.set('language',lang);data.set('_subject','История Буси · '+topic.value)
+ b.disabled=m.readOnly=true;statusKey='busy';render()
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),16000)
+ try{let r=await fetch('https://formspree.io/f/mjyrezko',{method:'POST',headers:{Accept:'application/json'},body:data,signal:ctl.signal});if(!r.ok||!(await r.json()).ok)throw Error()
+ m.value='';statusKey='ok'}
+ catch{statusKey='error'}
+ finally{clearTimeout(timer);b.disabled=m.readOnly=false;render()}
+}
+</script></html>
+
