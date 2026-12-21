@@ -1,5 +1,5 @@
 'use strict';
-const version='0.8.3',repoURL='https://github.com/grebenlabs/BusyasStory',siteURL='https://grebenlabs.github.io/BusyasStory/';
+const version='0.8.4',repoURL='https://github.com/grebenlabs/BusyasStory',siteURL='https://grebenlabs.github.io/BusyasStory/';
 let remote='',statusNet='',request=0,expiry;
 function validVersion(v){return typeof v==='string'&&/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(v)}
 function newer(){return validVersion(remote)&&remote.split('.').reduce((n,k,i)=>n||Number(k)-Number(version.split('.')[i]),0)>0}
@@ -81,7 +81,7 @@ addEventListener('DOMContentLoaded',()=>{
  #launch strong{font-size:30px}#launch button{padding:7px;width:75%}#launch{font-size:14px}}
  @media(orientation:landscape){#launch aside{display:none}}
  `;
- launch.innerHTML='<article><small>GREBEN GAMES</small><img src="../icon.png" alt=""><strong>'+title.textContent+'</strong><div>'+t('Помоги Бусе достать вкусняшки и поймать рыжего Лео!','Help Busya find treats and catch Leo the ginger cat!')+'</div><footer>0.8.3　·　WEB　·　RU / EN</footer><div><a href="../#install">'+t('Как установить','Installation')+'</a><a href="../BusyasStory-0.8.3.apk" download>'+t('Скачать APK','Get APK')+'</a><a href="https://github.com/grebenlabs/BusyasStory">GitHub</a><br><a href="../feedback.html?lang='+t('ru','en')+'">'+t('Обратная связь','Feedback')+'</a><a href="../feedback.html?lang='+t('ru','en')+'#bug">'+t('Сообщить об ошибке','Report a bug')+'</a></div><aside>↻ '+t('Поверните телефон горизонтально','Turn your phone sideways')+'</aside></article>';
+ launch.innerHTML='<article><small>GREBEN GAMES</small><img src="../icon.png" alt=""><strong>'+title.textContent+'</strong><div>'+t('Помоги Бусе достать вкусняшки и поймать рыжего Лео!','Help Busya find treats and catch Leo the ginger cat!')+'</div><footer>0.8.4　·　WEB　·　RU / EN</footer><div><a href="../#install">'+t('Как установить','Installation')+'</a><a href="../BusyasStory-0.8.4.apk" download>'+t('Скачать APK','Get APK')+'</a><a href="https://github.com/grebenlabs/BusyasStory">GitHub</a><br><a href="../feedback.html?lang='+t('ru','en')+'">'+t('Обратная связь','Feedback')+'</a><a href="../feedback.html?lang='+t('ru','en')+'#bug">'+t('Сообщить об ошибке','Report a bug')+'</a></div><aside>↻ '+t('Поверните телефон горизонтально','Turn your phone sideways')+'</aside></article>';
  document.head.append(style);cover.append(launch);
  btn.style.cssText='';btn.textContent=label.textContent;
  launch.querySelector('footer').before(btn);

@@ -88,7 +88,7 @@ function menuUI(){
  for(const english of [false,true]){const b=add(tools,english?'EN':'RU',()=>{en=english;prefs.set('lang',en?'en':'ru');menuUI()});b.setAttribute('aria-label',english?'English':'Русский');b.setAttribute('aria-pressed',english===en)}
  add(tools,'★ '+boneCount()+'/21',wardrobe);dressMenu();add(tools,"",updates).id="news";bell();add(tools,'⚙',settings).setAttribute('aria-label',t('Настройки','Settings'))
 }
-function settings(){panel(t('Настройки','Settings'),'GREBEN GAMES · 0.8.3',[[t('Об игре','About'),about],[t('Звуки','Effects')+' · '+(sound?t('вкл','on'):t('выкл','off')),()=>{sound=!sound;prefs.set('sound',sound?'on':'off');note(440);settings()}],[t('Музыка','Music')+' · '+(music?t('вкл','on'):t('выкл','off')),()=>{music=!music;prefs.set('music',music?'on':'off');syncTrack();settings()}],[t('Назад','Back'),home],...(window.PawsApp?[[t('Выход','Exit'),()=>PawsApp.closeGame()]]:[])])}
+function settings(){panel(t('Настройки','Settings'),'GREBEN GAMES · 0.8.4',[[t('Об игре','About'),about],[t('Звуки','Effects')+' · '+(sound?t('вкл','on'):t('выкл','off')),()=>{sound=!sound;prefs.set('sound',sound?'on':'off');note(440);settings()}],[t('Музыка','Music')+' · '+(music?t('вкл','on'):t('выкл','off')),()=>{music=!music;prefs.set('music',music?'on':'off');syncTrack();settings()}],[t('Назад','Back'),home],...(window.PawsApp?[[t('Выход','Exit'),()=>PawsApp.closeGame()]]:[])])}
 function controls(){for(const [a,s,l,top] of [['left','◀',24,457],['right','▶',98,457],['bite','',800,457],['jump','↗',874,457],['pause','Ⅱ',895,12]]){
  let b=document.createElement('button');b.className='round';b.dataset.action=a;b.setAttribute('aria-label',a);b.textContent=s;if(['left','right','jump'].includes(a)){const path={left:'M27 5 8 16l19 11Z',right:'M8 5 27 16 8 27Z',jump:'M4 25Q9 6 24 12l-1-7 10 10-13 5 3-5Q13 11 7 27Z'}[a];b.innerHTML='<svg width="33" height="32" viewBox="0 0 36 32"><path fill="#ffe9bd" d="'+path+'"/></svg>'}if(a==='bite')b.innerHTML='<svg width="36" height="30" viewBox="0 0 36 30" aria-hidden="true"><path fill="#ffe9bd" d="M2 4 Q19 0 34 9 L32 13 28 11 26 16 23 10 19 9 17 14 14 8 10 7 8 12 5 7Z M5 22 9 18 12 22 16 18 19 22 23 19 26 22 32 17 31 23 Q13 33 5 25Z"/></svg>';Object.assign(b.style,{left:l+'px',top:top+'px'});if(a==='pause'){b.style.width=b.style.height='47px';b.onclick=pause}else{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('held');down(e.pointerId,a)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{up(e.pointerId);b.classList.remove('held')}}hud.append(b)}}
 onkeydown=e=>{if(e.code==='Escape'&&!e.repeat){gameBack();return}if(screen!=='play'||dialog||!codes[e.code])return;e.preventDefault();if(!e.repeat){wake();down(e.code,codes[e.code])}};onkeyup=e=>up(e.code);
@@ -161,39 +161,3 @@ document.addEventListener('keydown',e=>{if(!e.repeat&&room===16&&['1','2','3'].i
 
 
 
-// Keep the muzzle aligned to the forward-facing frames of the sprite.
-function animateBusya(){
- const host=document.querySelector('#mascot'),sprite=host.querySelector('i');
- const mouth=document.createElement('canvas');mouth.width=280;mouth.height=360;
- mouth.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
- host.append(mouth);sprite.style.animation='none';
- const c=mouth.getContext('2d');
- function oval(x,y,w,h,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fill()}
- function ease(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
- let time=0,last=0;
- function frameAt(ms){
-  requestAnimationFrame(frameAt);
-  const delta=Math.min(.06,(ms-last)/1000);last=ms;
-  if(menu.hidden||window.introActive||document.hidden)return;
-  time+=delta;
-  const z=time%19,windowAt=(a,b,d)=>ease((z-a)/d)*ease((b-z)/d);
-  const pant=windowAt(1.6,7.3,.85),yawn=windowAt(11,14.4,1.35);
-  const pulse=Math.sin(z*12),open=pant*(.62+.07*pulse)+yawn;
-  sprite.style.backgroundPosition=z>15.7&&z<18?'100% 100%':yawn>.36||z>.8&&z<.96||z>5&&z<5.13||z>9&&z<9.18?'50% 100%':'0% 100%';
-  c.clearRect(0,0,280,360);
-  if(open<.002)return;
-  c.save();c.translate(146,158);c.globalAlpha=ease(open*5);
-  const h=12*pant+35*yawn+2*pulse*pant;
-  oval(0,h*.59,19+4*yawn,6+h*.63,'#261621');
-  oval(0,h*.55,16+3*yawn,4+h*.55,'#481c2b');
-  const tip=pant*(32+3*pulse)+yawn*29;
-  c.translate(0,5+yawn*10);c.rotate(.06*pant*Math.sin(z*6));
-  c.scale(.72+.28*open,Math.min(1,open*2.2));
-  c.fillStyle='#dd6f78';c.strokeStyle='#632a40';c.lineWidth=2.3;c.beginPath();
-  c.moveTo(-14,4);c.quadraticCurveTo(-11,-3,0,1);c.quadraticCurveTo(13,-3,14,4);
-  c.bezierCurveTo(15,tip,9,tip+3,0,tip+3);c.bezierCurveTo(-11,tip+3,-15,tip,-14,4);c.fill();c.stroke();
-  oval(-1,7,1.2,6,'#ad485e');oval(7,tip-3,3,1.5,'#ffb0a1');c.restore()
- }
- requestAnimationFrame(frameAt)
-}
-animateBusya()
